@@ -13,6 +13,7 @@
 
   <link rel="stylesheet" href="/zentrixx/account.css">
   <meta name="robots" content="noindex, nofollow">
+  <script src="/zentrixx/pages-account.js" defer></script>
 </head>
 <body class="home-page subpage">
 <a class="skip" href="#main">К содержимому</a>
@@ -54,18 +55,49 @@
           <path d="M3.3 10.7 20 4.1c.54-.21 1.08.26.96.83l-2.9 14.14c-.13.64-.86.93-1.39.55l-4.68-3.39-2.18 2.21-.49-4.31 8.19-7.06-10.1 5.85-4.07-1.21c-.49-.14-.51-.82-.04-1.01Z" fill="currentColor"/>
         </svg>
       </a>
-      <a class="header-login" href="/zentrixx/account/" aria-current="page">Кабинет</a>
+      <a class="header-login" href="/zentrixx/account/" aria-current="page">Войти</a>
     </div>
   </div>
 </div>
 </header>
 <main id="main" class="home-frame site-page account-page">
-  <section class="account-auth home-window" aria-labelledby="account-auth-title">
-    <div class="home-panel-heading"><span class="account-auth-mark">ZENTRIXX</span><span>GitHub Pages</span></div>
+  <section id="account-auth" class="account-auth home-window" aria-labelledby="account-auth-title">
+    <div class="home-panel-heading"><span class="account-auth-mark">ZENTRIXX</span><span id="account-mode-path">account / login</span></div>
     <div class="account-auth-body">
-      <h1 id="account-auth-title">Личный кабинет</h1>
-      <p class="account-auth-intro">На GitHub Pages открыта демонстрационная витрина. Вход и история заказов доступны при запуске проекта на Node.js.</p>
-      <a class="account-button account-primary" href="/zentrixx/products/">Открыть магазин</a>
+      <h1 id="account-auth-title" tabindex="-1">Вход в кабинет</h1>
+      <p class="account-auth-intro">Войдите по почте и паролю.</p>
+      <form id="login-form" method="dialog" novalidate autocomplete="off">
+        <label for="login-email">Электронная почта</label>
+        <input id="login-email" type="email" autocomplete="off" placeholder="you@example.com" required maxlength="254">
+        <label for="login-password">Пароль</label>
+        <input id="login-password" type="password" autocomplete="new-password" placeholder="••••••••" required maxlength="128">
+        <p id="login-feedback" class="account-feedback account-auth-feedback" role="status" aria-atomic="true"></p>
+        <button class="account-button account-auth-submit" type="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M4 12h10m-4-4 4 4-4 4"/>
+          </svg>
+          <span>Войти</span>
+        </button>
+      </form>
+      <form id="register-form" method="dialog" novalidate autocomplete="off" hidden>
+        <label for="register-name">Имя</label>
+        <input id="register-name" autocomplete="off" required maxlength="60">
+        <label for="register-email">Электронная почта</label>
+        <input id="register-email" type="email" autocomplete="off" placeholder="you@example.com" required maxlength="254">
+        <label for="register-password">Пароль</label>
+        <input id="register-password" type="password" autocomplete="new-password" placeholder="••••••••" required minlength="8" maxlength="128" aria-describedby="password-hint">
+        <p id="password-hint" class="account-field-hint">Минимум 8 символов.</p>
+        <p id="register-feedback" class="account-feedback account-auth-feedback" role="status" aria-atomic="true"></p>
+        <button class="account-button account-auth-submit" type="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="7" r="3"/>
+            <path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m4-13v6m-3-3h6"/>
+          </svg>
+          <span>Регистрация</span>
+        </button>
+      </form>
+      <p class="account-switch" id="register-link"><span>Нет аккаунта?</span> <a href="/zentrixx/account/?mode=register">Зарегистрироваться</a></p>
+      <p class="account-switch" id="login-link" hidden><span>Есть аккаунт?</span> <a href="/zentrixx/account/">Войти</a></p>
     </div>
   </section>
 </main>
