@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0f">
+  <title>Аккаунт | ZENTRIXX</title>
+  <meta name="description" content="Вход и настройки аккаунта Zentrixx.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/home.css">
+  <script src="/app.js" defer></script>
+  <script src="/home.js" defer></script>
+  <script src="/account.js" defer></script>
+  <link rel="stylesheet" href="/account.css">
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body class="home-page subpage">
+<a class="skip" href="#main">К содержимому</a>
+<header class="header home-header">
+  <div class="home-header-shell">
+  <div class="home-header-inner">
+    <div class="home-menu">
+      <div class="home-brand">
+        <a href="/" aria-label="Главная"><img src="/assets/zentrixx-logo.svg" width="444" height="82" alt="ZENTRIXX design."></a>
+        <button class="home-menu-toggle" type="button" aria-controls="studio-menu" aria-expanded="false" aria-label="Меню ZENTRIXX">
+          <span class="home-chevron" aria-hidden="true"></span>
+        </button>
+      </div>
+      <nav id="studio-menu" class="home-menu-panel" aria-label="Разделы сайта" inert>
+        <a class="home-menu-shop" href="/products/">Магазин</a>
+        <a href="/works/">Портфолио</a>
+        <a href="/blog/">Блог</a>
+      </nav>
+    </div>
+    <nav class="home-top-links" aria-label="Основная навигация">
+      <a class="home-shop-link" href="/products/">Магазин</a>
+      <a href="/services/">Услуги</a>
+      <a href="/contact/">Контакты</a>
+    </nav>
+    <div class="home-header-actions">
+      <details class="language-switch">
+        <summary aria-label="Язык сайта">
+          <span class="language-flag" data-flag="ru" aria-hidden="true"></span>
+          <span class="language-current" aria-hidden="true">RU</span>
+          <span class="home-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="header-popover language-options" role="group" aria-label="Язык сайта">
+          <button type="button" lang="ru" data-language="ru" aria-pressed="true"><span class="language-flag" data-flag="ru" aria-hidden="true"></span>Русский</button>
+          <button type="button" lang="en" data-language="en" aria-pressed="false"><span class="language-flag" data-flag="en" aria-hidden="true"></span>English</button>
+        </div>
+      </details>
+      <a class="header-telegram" href="https://t.me/zntrxq" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+          <path d="M3.3 10.7 20 4.1c.54-.21 1.08.26.96.83l-2.9 14.14c-.13.64-.86.93-1.39.55l-4.68-3.39-2.18 2.21-.49-4.31 8.19-7.06-10.1 5.85-4.07-1.21c-.49-.14-.51-.82-.04-1.01Z" fill="currentColor"/>
+        </svg>
+      </a>
+      <a class="header-login" href="/account/" aria-current="page">Войти</a>
+    </div>
+  </div>
+</div>
+</header>
+<main id="main" class="home-frame site-page account-page">
+  <section id="account-auth" class="account-auth home-window" aria-labelledby="account-auth-title" hidden>
+    <div class="home-panel-heading"><span class="account-auth-mark">ZENTRIXX</span><span id="account-mode-path">account / login</span></div>
+    <div class="account-auth-body">
+      <h1 id="account-auth-title" tabindex="-1">Вход в кабинет</h1>
+      <p class="account-auth-intro">Войдите по почте и паролю.</p>
+      <form id="login-form" method="post" novalidate>
+        <label for="login-email">Электронная почта</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required maxlength="254">
+        <label for="login-password">Пароль</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required maxlength="128">
+        <p id="login-feedback" class="account-feedback account-auth-feedback" role="status" aria-atomic="true"></p>
+        <button class="account-button account-auth-submit" type="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M4 12h10m-4-4 4 4-4 4"/>
+          </svg>
+          <span>Войти</span>
+        </button>
+      </form>
+      <form id="register-form" method="post" novalidate hidden>
+        <label for="register-name">Имя</label>
+        <input id="register-name" name="name" autocomplete="nickname" required maxlength="60">
+        <label for="register-email">Электронная почта</label>
+        <input id="register-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+        <label for="register-password">Пароль</label>
+        <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="••••••••" required minlength="8" maxlength="128" aria-describedby="password-hint">
+        <p id="password-hint" class="account-field-hint">Минимум 8 символов.</p>
+        <p id="register-feedback" class="account-feedback account-auth-feedback" role="status" aria-atomic="true"></p>
+        <button class="account-button account-auth-submit" type="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="7" r="3"/>
+            <path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m4-13v6m-3-3h6"/>
+          </svg>
+          <span>Регистрация</span>
+        </button>
+      </form>
+      <p class="account-switch" id="register-link"><span>Нет аккаунта?</span> <a href="/account/?mode=register">Зарегистрироваться</a></p>
+      <p class="account-switch" id="login-link" hidden><span>Есть аккаунт?</span> <a href="/account/">Войти</a></p>
+    </div>
+  </section>
+
+  <section id="account-profile" aria-labelledby="account-profile-title" hidden>
+    <header class="account-profile-head">
+      <div class="account-greeting">
+        <div class="account-avatar" aria-hidden="true">
+          <span id="greeting-initial" translate="no"></span>
+          <img id="greeting-avatar" alt="" width="72" height="72" hidden>
+        </div>
+        <div class="account-greeting-copy">
+          <span class="account-greeting-label">Личный кабинет</span>
+          <h1 id="account-profile-title" tabindex="-1"><span>Привет,</span> <span id="profile-heading-name" translate="no"></span></h1>
+          <p>В кабинете хранятся заказы и доступные файлы.</p>
+        </div>
+      </div>
+      <button id="account-logout" class="account-button" type="button">Выйти</button>
+    </header>
+    <p id="logout-feedback" class="account-feedback" role="status"></p>
+    <nav class="account-sections" aria-label="Аккаунт">
+      <a href="/account/" data-account-view="overview">Заказы и загрузки</a>
+      <a href="/account/?view=support" data-account-view="support">Поддержка</a>
+      <a href="/account/?view=settings" data-account-view="settings">Настройки</a>
+      <a href="/admin/" id="admin-link" hidden>Админ-панель</a>
+    </nav>
+
+    <div class="account-grid" data-account-section="settings" hidden>
+      <section class="home-window" aria-labelledby="profile-section-title">
+        <div class="home-panel-heading"><span>account / profile</span></div>
+        <div class="home-window-inner account-profile-body">
+          <h2 id="profile-section-title">Настройки профиля</h2>
+          <div class="account-avatar-line">
+            <div class="account-avatar">
+              <span id="avatar-initial" aria-hidden="true"></span>
+              <img id="profile-avatar" alt="Аватар" width="72" height="72" hidden>
+            </div>
+            <div class="account-avatar-actions">
+              <button id="choose-avatar" class="account-button" type="button">Загрузить аватар</button>
+              <button id="remove-avatar" class="account-button" type="button" hidden>Удалить аватар</button>
+            </div>
+          </div>
+          <input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Выбрать изображение" hidden>
+          <p class="account-avatar-hint">JPG, PNG или WebP до 5 МБ.</p>
+          <form id="profile-form" method="post">
+            <label for="profile-name">Имя</label>
+            <input id="profile-name" name="name" autocomplete="nickname" required maxlength="60">
+            <label for="profile-email">Электронная почта</label>
+            <input id="profile-email" name="email" type="email" readonly>
+            <button class="account-button account-primary" type="submit">Сохранить имя</button>
+          </form>
+          <p id="profile-feedback" class="account-feedback" role="status"></p>
+        </div>
+      </section>
+
+    </div>
+    <div class="account-overview" data-account-section="overview" hidden>
+      <dl class="account-stats">
+        <div class="home-window">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Zm4 2V7a4 4 0 0 1 8 0v3"/></svg><span>Покупки</span></dt>
+          <dd>0</dd>
+        </div>
+        <div class="home-window">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg><span>Загрузки</span></dt>
+          <dd>0</dd>
+        </div>
+        <div class="home-window">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8V5H5a2 2 0 0 0 0 4h15v11H5a2 2 0 0 1-2-2V7m17 6h-5v4h5"/></svg><span>Потрачено</span></dt>
+          <dd>0 ₽</dd>
+        </div>
+      </dl>
+      <section class="home-window account-orders" aria-labelledby="purchases-title">
+        <div class="home-panel-heading"><span>account / orders</span><span>История</span></div>
+        <div class="home-window-inner account-purchases">
+          <h2 id="purchases-title">Заказы</h2>
+          <div class="account-table-wrap" tabindex="0" role="region" aria-labelledby="purchases-title">
+            <table class="account-order-table">
+              <thead><tr><th scope="col">Заказ</th><th scope="col">Товар</th><th scope="col">Дата</th><th scope="col">Сумма</th><th scope="col">Статус</th></tr></thead>
+              <tbody id="account-orders-body"><tr><td colspan="5"><span>Заказов пока нет.</span></td></tr></tbody>
+            </table>
+          </div>
+          <a class="account-button" href="/products/">Открыть магазин</a>
+        </div>
+      </section>
+      <section class="home-window account-keys" aria-labelledby="keys-title">
+        <div class="home-panel-heading"><span>account / keys</span></div>
+        <div class="home-window-inner account-purchases">
+          <h2 id="keys-title">Мои ключи</h2>
+          <p>Лицензионных ключей пока нет.</p>
+        </div>
+      </section>
+      <section class="home-window account-files" aria-labelledby="downloads-title">
+        <div class="home-panel-heading"><span>account / downloads</span><span>Файлы</span></div>
+        <div class="home-window-inner account-purchases">
+          <h2 id="downloads-title">Загрузки</h2>
+          <p>Пока нет доступных загрузок.</p>
+        </div>
+      </section>
+    </div>
+    <section class="home-window account-support" data-account-section="support" aria-labelledby="support-title" hidden>
+      <div class="home-panel-heading"><span>account / support</span></div>
+      <div class="home-window-inner account-purchases">
+        <h2 id="support-title">Поддержка</h2>
+        <p>Напишите в Telegram, если нужна помощь с заказом, загрузкой или аккаунтом.</p>
+        <a class="account-button" href="https://t.me/zntrxq" target="_blank" rel="noopener">Связаться в Telegram</a>
+      </div>
+    </section>
+  </section>
+
+  <dialog id="avatar-crop" class="account-crop home-window" aria-labelledby="crop-title">
+    <div class="home-panel-heading"><span>account / avatar</span></div>
+    <div class="account-crop-body">
+      <h2 id="crop-title">Кадрировать аватар</h2>
+      <p>Перетащите фото или настройте положение ползунками.</p>
+      <canvas id="crop-canvas" width="256" height="256" aria-label="Предпросмотр кадра"></canvas>
+      <div class="account-crop-controls">
+        <label for="crop-zoom">Масштаб</label><input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1">
+        <label for="crop-x">По горизонтали</label><input id="crop-x" type="range" min="-100" max="100" step="1" value="0">
+        <label for="crop-y">По вертикали</label><input id="crop-y" type="range" min="-100" max="100" step="1" value="0">
+      </div>
+      <div class="account-crop-actions">
+        <button id="crop-cancel" class="account-button" type="button">Отмена</button>
+        <button id="crop-save" class="account-button account-primary" type="button">Сохранить аватар</button>
+      </div>
+      <p id="crop-feedback" class="account-feedback" role="status"></p>
+    </div>
+  </dialog>
+  <noscript><p>Для входа в аккаунт включите JavaScript.</p></noscript>
+</main>
+
+<footer id="account-footer" class="home-footer home-frame" hidden>
+  <div class="home-footer-panel home-window">
+    <div class="home-panel-heading">
+      <span>zentrixx / footer.cfg</span>
+      <a class="home-footer-up" href="#">Наверх ↑</a>
+    </div>
+    <div class="home-footer-main">
+      <div class="home-footer-intro">
+        <a class="home-footer-brand" href="/" aria-label="Zentrixx — главная">ZENTRIXX</a>
+        <p class="home-footer-tagline" lang="en">Motion and Projects for AE</p>
+        <p class="home-footer-description">Motion Design, пресеты и проекты для After Effects. Магазин, Boosty и обновления в Telegram.</p>
+        <div class="home-footer-socials">
+          <a data-footer-social="telegram" href="https://t.me/zntrxq" target="_blank" rel="noopener">Telegram</a>
+          <a data-footer-social="youtube" href="/#showreel" aria-label="YouTube — шоу-рил" title="Шоу-рил на сайте">YouTube</a>
+          <a data-footer-social="boosty" href="/#boosty" aria-label="Boosty — статус запуска" title="Статус запуска Boosty">Boosty</a>
+        </div>
+      </div>
+      <div class="home-footer-links">
+        <nav aria-labelledby="footer-content-title">
+          <h2 id="footer-content-title">Контент</h2>
+          <a href="/products/">Магазин</a><a href="/works/">Портфолио</a><a href="/#showreel">Showreel</a><a href="/blog/">Блог</a>
+        </nav>
+        <nav aria-labelledby="footer-products-title">
+          <h2 id="footer-products-title">Продукты</h2>
+          <a href="/products/packs/">Паки</a><a href="/products/presets/">Пресеты</a><a href="/products/fx/">FX-паки</a><a href="/products/sfx/">SFX-паки</a>
+        </nav>
+        <nav aria-labelledby="footer-support-title">
+          <h2 id="footer-support-title">Поддержка</h2>
+          <a data-footer-social="telegram" href="https://t.me/zntrxq" target="_blank" rel="noopener">Telegram</a><a href="/contact/">Контакты</a>
+        </nav>
+        <nav aria-labelledby="footer-legal-title">
+          <h2 id="footer-legal-title">Legal</h2>
+          <a href="/license/" data-route>Лицензия</a><a href="/payment-and-delivery/" data-route>Оплата и получение</a><a href="/privacy/" data-route>Конфиденциальность</a>
+        </nav>
+      </div>
+      <section class="home-newsletter" aria-labelledby="footer-subscribe-title">
+        <h2 id="footer-subscribe-title">Подписка</h2>
+        <form id="footer-subscribe" method="post" novalidate aria-describedby="footer-subscribe-note">
+          <label class="sr-only" for="footer-subscribe-email">Электронная почта</label>
+          <div class="home-newsletter-fields">
+            <input id="footer-subscribe-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@mail.com" required>
+            <button type="submit" disabled>Подписаться</button>
+          </div>
+          <p id="footer-subscribe-status" role="status" hidden></p>
+        </form>
+        <p id="footer-subscribe-note">Новости о релизах шаблонов, пресетов и проектов для After Effects. <a href="/privacy/" data-route>Конфиденциальность</a></p>
+      </section>
+    </div>
+    <div class="home-footer-bottom">© <span id="year">2026</span> ZENTRIXX</div>
+  </div>
+</footer>
+<dialog id="detail-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Закрыть окно">✕</button><div id="dialog-content"></div></dialog>
+</body></html>

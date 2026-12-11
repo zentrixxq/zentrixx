@@ -1,0 +1,7 @@
+.managed-content { display: grid; gap: 14px; margin-block: 24px 36px; }
+.managed-content[hidden] { display: none; }
+.managed-block { min-width: 0; overflow: hidden; }
+.managed-block > :is(img, video) { display: block; width: 100%; max-height: min(60vh, 640px); object-fit: contain; background: var(--panel-raised); }
+.managed-block > div { padding: clamp(16px, 3vw, 32px); }
+.managed-block h2 { margin: 0; font-size: clamp(20px, 3vw, 34px); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.managed-block p { margin: 10px 0 0; color: var(--panel-text); white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -1,0 +1,16 @@
+qa/
+node_modules/
+.DS_Store
+*.log
+.data/
+
+.agents/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.pem
+*.key
+
+.openai/
